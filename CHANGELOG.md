@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## Unreleased
+* [Android] Fix the headless task never running on React Native 0.89. With the app terminated, a fetch event logged `Headless task error: null` and your headless task was not called. React Native 0.89 removed `DefaultNewArchitectureEntryPoint.bridgelessEnabled`, which the plugin read to detect the New Architecture, so the plugin fell back to the old bridge's `getReactNativeHost()`, which throws in the New Architecture. ([#584](https://github.com/transistorsoft/react-native-background-fetch/issues/584))
+
 ## 4.5.0 &mdash; 2026-11-17
 * [Changed] [Android] `stop()` with no argument now cancels every task the SDK holds in the app's running process, as documented: the fetch task and the tasks scheduled with `scheduleTask()`. Until now it stopped only the fetch task on Android, and scheduled tasks kept running. To stop one task, pass its `taskId`. After `stop()`, a task you schedule reaches no `configure()` callback if it fires before you call `configure()` again: that fire is lost, not deferred. (WO-013)
 * [Android] A configuration change that recreates the Activity (bold text, font size, or any other change your `android:configChanges` doesn't list) no longer leaves the plugin in headless mode. Until the app next went to the background, every fetch with the app on screen missed the app's `configure()` callback, so with `stopOnTerminate: true` the fetch was stopped and its job cancelled, and with `false` it was left unfinished. (WO-003)
