@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## 4.5.1 &mdash; 2026-12-10
 * [Android] Fix the headless task never running on React Native 0.89. With the app terminated, a fetch event logged `Headless task error: null` and your headless task was not called. React Native 0.89 removed `DefaultNewArchitectureEntryPoint.bridgelessEnabled`, which the plugin read to detect the New Architecture, so the plugin fell back to the old bridge's `getReactNativeHost()`, which throws in the New Architecture. ([#584](https://github.com/transistorsoft/react-native-background-fetch/issues/584))
 
 ## 4.5.0 &mdash; 2026-11-17
