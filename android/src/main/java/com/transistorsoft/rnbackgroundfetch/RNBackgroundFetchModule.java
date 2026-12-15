@@ -48,7 +48,9 @@ public class RNBackgroundFetchModule extends NativeBackgroundFetchSpec implement
                 .setIsFetchTask(true)
                 .build(), callback);
 
-        promise.resolve(BackgroundFetch.STATUS_AVAILABLE);
+        // (WO-015) The SDK's status, as start() and status() answer: STATUS_DENIED when the user has restricted the
+        // app's background activity.  The fetch task is scheduled either way.
+        promise.resolve(adapter.status());
     }
 
     @ReactMethod
