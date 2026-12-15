@@ -1,22 +1,52 @@
-import { ConfigPlugin, withPlugins } from '@expo/config-plugins';
+import { ConfigPlugin, withFinalizedMod } from '@expo/config-plugins';
 
-// import androidPlugin from './androidPlugin';
-// import iOSPlugin from './iOSPlugin';
+import path from 'path';
+import fs from 'fs';
+
+// CocoaPods trunk takes no new versions since 2026-12-02: TSBackgroundFetch releases after 4.2.1 are
+// published only to this specs repo. (WO-001)
+const SPECS_REPO = 'https://github.com/transistorsoft/Specs.git';
+const POD_NAME = 'TSBackgroundFetch';
+const EXTRA_PODS_KEY = 'apple.extraPods';
 
 /**
  * Expo config plugin for react-native-background-fetch.
  *
- * Currently a no-op: TSBackgroundFetch now calls didFinishLaunching
- * autonomously on iOS, and Android dependencies resolve via Maven Central.
- *
- * This stub keeps the plugin infrastructure in place so future platform
- * configuration (permissions, Info.plist keys, etc.) can be added without
- * breaking existing app.json entries:
+ * iOS: adds TSBackgroundFetch's specs repo to apple.extraPods in ios/Podfile.properties.json.
+ * Android dependencies resolve via Maven Central.
  *
  *   "plugins": ["react-native-background-fetch"]
  */
 const withBackgroundFetch: ConfigPlugin<{} | void> = (config, _props) => {
-  return config;
+  // Absent before @expo/config-plugins 7.8.4. Expo SDK 50 and earlier don't read extraPods from
+  // Podfile.properties.json at all: there the app adds the entry in expo-build-properties. (WO-001)
+  if (typeof withFinalizedMod !== 'function') {
+    return config;
+  }
+  // A finalized mod runs after every plugin's mods. expo-build-properties replaces the whole key, so at
+  // the podfileProperties mod an app's own extraPods, with that plugin listed before this one, would
+  // drop the entry. (WO-001)
+  return withFinalizedMod(config, ['ios', async (config: any) => {
+    const file = path.join(config.modRequest.platformProjectRoot, 'Podfile.properties.json');
+    const properties = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+    let pods: any[];
+    try {
+      pods = JSON.parse(properties[EXTRA_PODS_KEY] || '[]');
+    } catch (e) {
+      return config;
+    }
+    if (!Array.isArray(pods)) {
+      return config;
+    }
+    // An app's own entry wins: a mirror, or a pinned podspec. (WO-001)
+    if (pods.some((pod) => pod && pod.name === POD_NAME)) {
+      return config;
+    }
+    pods.push({ name: POD_NAME, source: SPECS_REPO });
+    properties[EXTRA_PODS_KEY] = JSON.stringify(pods);
+    fs.writeFileSync(file, JSON.stringify(properties, null, 2) + '\n');
+    return config;
+  }]);
 };
 
 export default withBackgroundFetch;
