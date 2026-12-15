@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## Unreleased
+* [Changed] [Android] `configure()` resolves the status `status()` answers: `BackgroundFetch.STATUS_DENIED` (1) when the user has restricted the app's background activity (Android 9+), else `STATUS_AVAILABLE` (2). It resolved `STATUS_AVAILABLE` always. It still schedules the fetch, and does not reject as on iOS: from about a minute after a restricted app leaves the foreground, Android holds its fetch events, and delivers them once the user lifts the restriction. `status()` answers `STATUS_DENIED` from tsbackgroundfetch 4.1.2, which the plugin's `4.1.+` default picks up. ([#583](https://github.com/transistorsoft/react-native-background-fetch/issues/583)) (WO-015)
+
 ## 4.5.1 &mdash; 2026-12-10
 * [Android] Fix the headless task never running on React Native 0.89. With the app terminated, a fetch event logged `Headless task error: null` and your headless task was not called. React Native 0.89 removed `DefaultNewArchitectureEntryPoint.bridgelessEnabled`, which the plugin read to detect the New Architecture, so the plugin fell back to the old bridge's `getReactNativeHost()`, which throws in the New Architecture. ([#584](https://github.com/transistorsoft/react-native-background-fetch/issues/584))
 
