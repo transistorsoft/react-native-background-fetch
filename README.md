@@ -67,6 +67,12 @@ CocoaPods trunk has accepted no new versions since December 2, 2026, so TSBackgr
 
 Expo apps don't edit `ios/Podfile`: `npx expo prebuild` writes it. React Native's Swift Package Manager app mode needs neither line.
 
+### iOS: one package manager
+
+Get TSBackgroundFetch from one package manager only: CocoaPods or React Native's Swift Package Manager app mode, never both in one app. An app that gets it from both carries two copies, which can crash it at launch. Expo apps use CocoaPods.
+
+`react-native-background-geolocation` gets TSBackgroundFetch too: use its 5.9.0 or later. From 5.9.0 it ships `ios/Package.swift`, so in Swift Package Manager app mode both plugins share one TSBackgroundFetch. Its earlier versions require TSBackgroundFetch 4.1 or earlier, which this plugin no longer accepts.
+
 ## Licence
 
 The MIT License
