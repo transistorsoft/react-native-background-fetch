@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## 4.5.2 &mdash; 2026-12-17
 * [Changed] [Android] `configure()` resolves the status `status()` answers: `BackgroundFetch.STATUS_DENIED` (1) when the user has restricted the app's background activity (Android 9+), else `STATUS_AVAILABLE` (2). It resolved `STATUS_AVAILABLE` always. It still schedules the fetch, and does not reject as on iOS: from about a minute after a restricted app leaves the foreground, Android holds its fetch events, and delivers them once the user lifts the restriction. `status()` answers `STATUS_DENIED` from tsbackgroundfetch 4.1.2, which the plugin's `4.1.+` default picks up. ([#583](https://github.com/transistorsoft/react-native-background-fetch/issues/583)) (WO-015)
 * [Changed] [iOS] Expo: the config plugin adds TSBackgroundFetch's specs repo, `https://github.com/transistorsoft/Specs.git`, to the app's CocoaPods sources. CocoaPods trunk has taken no new versions since 2026-12-02, so TSBackgroundFetch releases after 4.2.1 are published there. With Expo SDK 51 and later, `npx expo prebuild` needs no `extraPods` entry for TSBackgroundFetch; an entry of yours is left as it is. With Expo SDK 50, add `{ "name": "TSBackgroundFetch", "source": "https://github.com/transistorsoft/Specs.git" }` to `expo-build-properties`' `ios.extraPods` to take a release after 4.2.1 (WO-001)
 * [iOS] TSBackgroundFetch releases after 4.2.1 reach CocoaPods apps only through Transistor Software's specs repo: CocoaPods trunk has taken no new versions since 2026-12-02. At the top of `ios/Podfile`, add

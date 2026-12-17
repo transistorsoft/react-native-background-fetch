@@ -62,6 +62,35 @@ BackgroundFetch.scheduleTask({
 });
 ```
 
+### Expo SDK 50: the specs repo
+
+CocoaPods trunk has taken no new versions since December 2, 2026, so TSBackgroundFetch releases after 4.2.1 are published to Transistor Software's specs repo. From 4.5.2, this plugin adds that repo for TSBackgroundFetch during `expo prebuild`: Expo SDK 51 and later need nothing more.
+
+Expo SDK 50 ignores the plugin's entry and stays on TSBackgroundFetch 4.2.1. To take a later release, add the entry yourself, to [`expo-build-properties`](https://docs.expo.dev/versions/latest/sdk/build-properties/)' `ios.extraPods`:
+
+```diff
+{
+  "expo": {
+    "plugins": [
+      "react-native-background-fetch",
++     [
++       "expo-build-properties",
++       {
++         "ios": {
++           "extraPods": [
++             {
++               "name": "TSBackgroundFetch",
++               "source": "https://github.com/transistorsoft/Specs.git"
++             }
++           ]
++         }
++       }
++     ]
+    ]
+  }
+}
+```
+
 ### Re-build
 
 You must rebuild your Android app for the added plugins to be evaluated.
