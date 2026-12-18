@@ -59,11 +59,15 @@ $ npm install --save react-native-background-fetch
 At the top of `ios/Podfile`, add Transistor Software's specs repo and CocoaPods trunk, then run `pod install` in `ios/`:
 
 ```ruby
-source 'https://github.com/transistorsoft/Specs.git'
+source 'https://specs.transistorsoft.com/'
 source 'https://cdn.cocoapods.org/'
 ```
 
 CocoaPods trunk has accepted no new versions since December 2, 2026, so TSBackgroundFetch versions after 4.2.1 are published to Transistor Software's own specs repo. Without the first line, CocoaPods stays on TSBackgroundFetch 4.2.1, with no error or warning. Keep the second line too: once a Podfile names a source, CocoaPods stops adding trunk by itself. Transistor Software's background-geolocation setup adds the same two lines: a Podfile that has them already needs nothing more. In an existing app, run `pod update TSBackgroundFetch` once, in `ios/`, to take the latest version: `pod install` keeps the one in `Podfile.lock`.
+
+`https://specs.transistorsoft.com/` is a CocoaPods CDN, like trunk's: `pod` downloads only the index files and podspecs it needs instead of cloning a git repo. `pod install` may warn *Found multiple specifications for `TSBackgroundFetch (4.2.1)`*: trunk and the CDN hold identical copies of 4.2.1, so the warning is harmless.
+
+**Already using `source 'https://github.com/transistorsoft/Specs.git'`?** It serves the same podspecs and keeps working. To move to the CDN, replace that line with the one above and run `pod update TSBackgroundFetch` once, in `ios/`: until then, `pod install` keeps your `Podfile.lock` on the git URL.
 
 Expo apps don't edit `ios/Podfile`: `npx expo prebuild` writes it. React Native's Swift Package Manager app mode needs neither line.
 

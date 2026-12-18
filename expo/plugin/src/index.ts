@@ -4,8 +4,9 @@ import path from 'path';
 import fs from 'fs';
 
 // CocoaPods trunk takes no new versions since 2026-12-02: TSBackgroundFetch releases after 4.2.1 are
-// published only to this specs repo. (WO-001)
-const SPECS_REPO = 'https://github.com/transistorsoft/Specs.git';
+// published only to Transistor Software's specs repo, transistorsoft/Specs. This is its CocoaPods CDN; the
+// repo's git URL serves the same podspecs. (WO-001)
+const SPECS_REPO = 'https://specs.transistorsoft.com/';
 const POD_NAME = 'TSBackgroundFetch';
 const EXTRA_PODS_KEY = 'apple.extraPods';
 
