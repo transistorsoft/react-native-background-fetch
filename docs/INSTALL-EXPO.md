@@ -80,7 +80,7 @@ Expo SDK 50 ignores the plugin's entry and stays on TSBackgroundFetch 4.2.1. To 
 +           "extraPods": [
 +             {
 +               "name": "TSBackgroundFetch",
-+               "source": "https://github.com/transistorsoft/Specs.git"
++               "source": "https://specs.transistorsoft.com/"
 +             }
 +           ]
 +         }
@@ -90,6 +90,8 @@ Expo SDK 50 ignores the plugin's entry and stays on TSBackgroundFetch 4.2.1. To 
   }
 }
 ```
+
+`https://specs.transistorsoft.com/` is the specs repo's CocoaPods CDN. An entry that names its git URL, `https://github.com/transistorsoft/Specs.git`, serves the same podspecs and keeps working. To move it to the CDN, change its `source` to the one above and run `npx expo prebuild` again: for a pod with its own source, `pod install` moves the pod to the new one.
 
 ### Re-build
 
